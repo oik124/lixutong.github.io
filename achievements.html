@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成就徽章 - Python数据分析学习平台</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🐍</span>
+        Python数据分析
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="courses.html">精品课程</a>
+        <a href="projects.html">实战项目</a>
+        <a href="quiz.html">课后习题</a>
+        <a href="achievements.html">成就徽章</a>
+        <div class="user-time">
+          ⏰ <span class="nav-time">0 分钟</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding: 3rem 2rem;">
+    <div class="hero-content">
+      <h1 style="font-size: 2.5rem;">🏆 成就徽章</h1>
+      <p>每一步努力都值得被记录</p>
+      <div class="hero-stats" style="margin-top: 2rem;">
+        <div class="stat-item">
+          <div class="stat-number" id="unlocked-count">0</div>
+          <div class="stat-label">已解锁</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="total-count">18</div>
+          <div class="stat-label">总成就</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="completion-rate">0%</div>
+          <div class="stat-label">完成度</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 2rem;">📊 我的学习统计</h2>
+      <div class="stats-dashboard">
+        <div class="stat-card">
+          <div class="icon">💻</div>
+          <div class="value" id="stat-code">0</div>
+          <div class="label">代码运行次数</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">📚</div>
+          <div class="value" id="stat-courses">0/5</div>
+          <div class="label">完成课程</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🎯</div>
+          <div class="value" id="stat-projects">0/10</div>
+          <div class="label">完成项目</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">✅</div>
+          <div class="value" id="stat-quizzes">0/100</div>
+          <div class="label">正确答题</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">⏰</div>
+          <div class="value" id="stat-time">0 分钟</div>
+          <div class="label">累计学习</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🏅</div>
+          <div class="value" id="stat-achievements">0/18</div>
+          <div class="label">解锁成就</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: rgba(255,255,255,0.02);">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 2rem;">💎 所有成就</h2>
+      <div id="achievements-container">
+        <!-- 成就卡片由 JavaScript 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="text-align: center;">
+      <h2 style="margin-bottom: 1.5rem;">🎮 如何获得成就？</h2>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 2rem;">
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>运行代码</h3>
+          <p>在编辑器中点击运行按钮，积累代码运行次数</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>完成课程</h3>
+          <p>系统学习每一门精品课程，掌握核心技能</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>完成项目</h3>
+          <p>完成实战项目，积累真实经验</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📝</div>
+          <h3>正确答题</h3>
+          <p>挑战课后习题，检验学习成果</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏰</div>
+          <h3>持续学习</h3>
+          <p>保持学习热情，积累学习时长</p>
+        </div>
+      </div>
+      
+      <div style="margin-top: 3rem;">
+        <button class="btn btn-secondary" onclick="resetProgress()" style="margin-right: 1rem;">
+          🔄 重置所有进度
+        </button>
+        <a href="index.html" class="btn btn-primary">
+          🏠 返回首页
+        </a>
+      </div>
+      
+      <script>
+        function resetProgress() {
+          if (confirm('确定要重置所有学习进度吗？此操作不可恢复！')) {
+            localStorage.removeItem('python_data_analytics_user');
+            alert('进度已重置');
+            location.reload();
+          }
+        }
+      </script>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>🐍 Python数据分析学习平台 · 用代码开启数据科学之旅</p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // 更新统计信息
+    function updateAchievementStats() {
+      const unlocked = userData.achievements.length;
+      const total = ACHIEVEMENTS.length;
+      
+      document.getElementById('unlocked-count').textContent = unlocked;
+      document.getElementById('total-count').textContent = total;
+      document.getElementById('completion-rate').textContent = Math.round(unlocked / total * 100) + '%';
+      
+      document.getElementById('stat-code').textContent = userData.codeRunCount;
+      document.getElementById('stat-courses').textContent = `${userData.completedCourses.length}/5`;
+      document.getElementById('stat-projects').textContent = `${userData.completedProjects.length}/10`;
+      document.getElementById('stat-quizzes').textContent = `${userData.correctQuizzes.length}/100`;
+      document.getElementById('stat-time').textContent = formatStudyTime(userData.studyTimeSeconds);
+      document.getElementById('stat-achievements').textContent = `${unlocked}/${total}`;
+    }
+    
+    // 渲染成就卡片
+    function renderAchievementsPage() {
+      const container = document.getElementById('achievements-container');
+      
+      container.innerHTML = ACHIEVEMENTS.map(achievement => {
+        const progress = getAchievementProgress(achievement);
+        const isUnlocked = userData.achievements.includes(achievement.id);
+        const progressPercent = Math.min((progress / achievement.target) * 100, 100);
+        
+        return `
+          <div class="achievement-card ${isUnlocked ? 'unlocked' : ''}">
+            <div class="achievement-icon">${achievement.icon}</div>
+            <h3>${achievement.name}</h3>
+            <p>${achievement.description}</p>
+            <div class="achievement-progress-text">
+              ${isUnlocked ? '✓ 已解锁' : `进度: ${progress} / ${achievement.target}`}
+            </div>
+            <div class="achievement-progress-bar">
+              <div class="achievement-progress-fill" style="width: ${progressPercent}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    // 定期更新时间显示
+    setInterval(() => {
+      const timeEl = document.getElementById('stat-time');
+      if (timeEl) {
+        timeEl.textContent = formatStudyTime(userData.studyTimeSeconds);
+      }
+    }, 1000);
+    
+    updateAchievementStats();
+    renderAchievementsPage();
+  </script>
+  
+  <style>
+    .achievement-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 3px;
+      margin-top: 0.8rem;
+      overflow: hidden;
+    }
+    
+    .achievement-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 3px;
+      transition: width 0.5s;
+    }
+    
+    .stats-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .stat-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+    
+    .stat-card .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .stat-card .label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+    
+    .achievement-toast {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: var(--bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.4);
+      transform: translateX(400px);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 1000;
+      max-width: 320px;
+    }
+    
+    .achievement-toast.show {
+      transform: translateX(0);
+    }
+    
+    .achievement-toast-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .achievement-toast-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .achievement-toast-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    
+    .achievement-toast-desc {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+  </style>
+</body>
+</html>

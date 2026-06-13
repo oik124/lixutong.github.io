@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课程详情 - Python数据分析学习平台</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🐍</span>
+        Python数据分析
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="courses.html">精品课程</a>
+        <a href="projects.html">实战项目</a>
+        <a href="quiz.html">课后习题</a>
+        <a href="achievements.html">成就徽章</a>
+        <div class="user-time">
+          ⏰ <span class="nav-time">0 分钟</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="course-content">
+    <!-- 动态加载课程内容 -->
+  </div>
+
+  <footer class="footer">
+    <p>🐍 Python数据分析学习平台 · 用代码开启数据科学之旅</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // 获取 URL 参数中的课程 ID
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseId = urlParams.get('id');
+    
+    // 查找课程
+    const course = COURSES.find(c => c.id === courseId);
+    
+    const container = document.getElementById('course-content');
+    
+    if (!course) {
+      container.innerHTML = `
+        <div style="padding: 3rem; text-align: center;">
+          <h1>课程不存在</h1>
+          <p>请返回 <a href="courses.html" style="color: var(--primary);">课程列表</a> 选择其他课程</p>
+        </div>
+      `;
+    } else {
+      const isCompleted = userData.completedCourses.includes(course.id);
+      
+      container.innerHTML = `
+        <div class="page-header">
+          <div class="page-header-content">
+            <div class="breadcrumb">
+                <a href="courses.html">精品课程</a> / ${course.title}
+            </div>
+            <h1><span style="font-size: 2rem; margin-right: 10px;">${course.icon}</span> ${course.title}</h1>
+            <p>${course.description}</p>
+            <div class="page-info">
+              <span>📚 ${course.lessons} 课</span>
+              <span>⏱️ ${course.duration}</span>
+              <span>📖 前置知识: ${course.prerequisites}</span>
+            </div>
+            <div style="margin-top: 1rem;">
+              ${course.tags.map(tag => `<span class="card-tag">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        
+        <div class="container">
+          <div class="content-layout">
+            <div class="content-section">
+              ${course.content}
+            </div>
+            
+            <div class="content-section">
+              <h2>💻 在线代码编辑器</h2>
+              <p>在下方编辑并运行代码，边学边练，实时查看输出结果。</p>
+              
+              <div class="editor-container">
+                <div class="editor-header">
+                  <span class="editor-title">${course.editor.title}</span>
+                  <div class="editor-actions">
+                    <button class="editor-btn editor-btn-run" onclick="runCode('code-editor-${course.id}', 'output-${course.id}')">▶ 运行代码</button>
+                    <button class="editor-btn editor-btn-reset" onclick="resetCode('code-editor-${course.id}', courseCode)">↻ 重置</button>
+                  </div>
+                </div>
+                <textarea class="code-editor" id="code-editor-${course.id}" rows="18">${course.editor.code}</textarea>
+                <div class="output-area" id="output-${course.id}">
+                  点击 "运行代码" 按钮执行代码...
+                </div>
+              </div>
+              
+              <div style="margin-top: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
+                <p style="color: var(--text); margin: 0; font-size: 0.9rem;">
+                  💡 <strong>提示:</strong> 这是一个完整的 Python 环境，你可以自由修改代码进行实验。 
+                  首次运行可能需要几秒钟加载环境，请耐心等待。
+                </p>
+              </div>
+            </div>
+            
+            <div class="content-section" style="text-align: center;">
+              <h2>📚 下一步</h2>
+              <p>完成本课程后，你可以:</p>
+              <div style="display: flex; gap: 1rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap;">
+                <a href="projects.html" class="btn btn-secondary">查看实战项目</a>
+                <a href="quiz.html" class="btn btn-secondary">做课后习题</a>
+                <button class="btn btn-primary" data-course="${course.id}" onclick="markCourseCompleted('${course.id}')">
+                  ${isCompleted ? '✓ 已完成' : '标记课程完成'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // 保存原始代码用于重置
+      courseCode = course.editor.code;
+    }
+  </script>
+</body>
+</html>

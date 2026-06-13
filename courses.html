@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>精品课程 - Python数据分析学习平台</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🐍</span>
+        Python数据分析
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="courses.html">精品课程</a>
+        <a href="projects.html">实战项目</a>
+        <a href="quiz.html">课后习题</a>
+        <a href="achievements.html">成就徽章</a>
+        <div class="user-time">
+          ⏰ <span class="nav-time">0 分钟</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding: 3rem 2rem;">
+    <div class="hero-content">
+      <h1 style="font-size: 2.5rem;">精品课程</h1>
+      <p>从零基础到精通，系统掌握 Python 数据分析</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cards-grid" id="courses-grid">
+        <!-- 课程卡片由 JavaScript 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>🐍 Python数据分析学习平台 · 用代码开启数据科学之旅</p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // 渲染课程列表
+    const coursesGrid = document.getElementById('courses-grid');
+    coursesGrid.innerHTML = COURSES.map(course => {
+      const isCompleted = userData.completedCourses.includes(course.id);
+      return `
+        <a href="course.html?id=${course.id}" class="card">
+          <div class="card-icon">${course.icon}</div>
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <div class="card-tags">
+            ${course.tags.map(tag => `<span class="card-tag">${tag}</span>`).join('')}
+          </div>
+          <div class="card-meta">
+            <span class="difficulty-beginner">难度: ${course.difficulty}</span>
+            <span>${course.duration}</span>
+          </div>
+          ${isCompleted ? '<div style="margin-top:10px; color: var(--success);">✓ 已完成</div>' : ''}
+        </a>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>

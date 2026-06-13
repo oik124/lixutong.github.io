@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课后习题 - Python数据分析学习平台</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🐍</span>
+        Python数据分析
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="courses.html">精品课程</a>
+        <a href="projects.html">实战项目</a>
+        <a href="quiz.html">课后习题</a>
+        <a href="achievements.html">成就徽章</a>
+        <div class="user-time">
+          ⏰ <span class="nav-time">0 分钟</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding: 3rem 2rem;">
+    <div class="hero-content">
+      <h1 style="font-size: 2.5rem;">课后习题</h1>
+      <p>通过 100 道精选题目，检验你的学习成果</p>
+      <div class="hero-stats" style="margin-top: 2rem;">
+        <div class="stat-item">
+          <div class="stat-number" id="quiz-total">100</div>
+          <div class="stat-label">总题数</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="quiz-correct">0</div>
+          <div class="stat-label">已答对</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="quiz-rate">0%</div>
+          <div class="stat-label">正确率</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+      <div style="background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div id="quiz-progress">
+          </div>
+          <div>
+            <span style="color: var(--secondary);">已完成: <strong id="progress-text">0 / 100</strong></span>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden;">
+          <div class="quiz-progress-fill" style="height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.3s;"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 2rem;">
+        <div id="quiz-nav"></div>
+      </div>
+
+      <div id="quiz-question" class="quiz-question-box">
+        <!-- 题目内容由 JavaScript 动态生成 -->
+      </div>
+
+      <div style="display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem;">
+          <button class="btn btn-secondary" onclick="prevQuiz()">← 上一题</button>
+          <button class="btn btn-primary" onclick="nextQuiz()">下一题 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>🐍 Python数据分析学习平台 · 用代码开启数据科学之旅</p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // 更新统计信息
+    function updateQuizStats() {
+      const correct = userData.correctQuizzes.length;
+      document.getElementById('quiz-total').textContent = QUIZZES.length;
+      document.getElementById('quiz-correct').textContent = correct;
+      
+      const answered = userData.correctQuizzes.length + userData.wrongQuizzes.length;
+      const rate = answered > 0 ? Math.round(correct / answered * 100) : 0;
+      document.getElementById('quiz-rate').textContent = rate + '%';
+      document.getElementById('progress-text').textContent = correct + ' / ' + QUIZZES.length;
+      
+      const progressFill = document.querySelector('.quiz-progress-fill');
+      if (progressFill) {
+        progressFill.style.width = (correct / QUIZZES.length * 100) + '%';
+      }
+    }
+
+    // 初始化时更新统计
+    updateQuizStats();
+    
+    // 重新实现一个更完整的测验功能
+    const quizNav = document.getElementById('quiz-nav');
+    const quizQuestion = document.getElementById('quiz-question');
+    
+    function renderQuizNav() {
+      quizNav.innerHTML = QUIZZES.map((quiz, idx) => {
+        let className = 'quiz-nav-btn';
+        if (idx === currentQuizIndex) className += ' current';
+        if (userData.correctQuizzes.includes(quiz.id)) className += ' correct';
+        else if (userData.wrongQuizzes.includes(quiz.id)) className += ' wrong';
+        return `<button class="${className}" onclick="goToQuiz(${idx})">${idx + 1}</button>`;
+      }).join('');
+    }
+    
+    function goToQuiz(idx) {
+      currentQuizIndex = idx;
+      renderCurrentQuizQuestion();
+    }
+    
+    function renderCurrentQuizQuestion() {
+      const quiz = QUIZZES[currentQuizIndex];
+      const isAnswered = userData.correctQuizzes.includes(quiz.id) || userData.wrongQuizzes.includes(quiz.id);
+      const wasCorrect = userData.correctQuizzes.includes(quiz.id);
+      
+      let feedbackHtml = '';
+      
+      quizQuestion.innerHTML = `
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+          第 ${currentQuizIndex + 1} 题 / 共 ${QUIZZES.length} 题 · 分类: ${quiz.category}
+        </div>
+        <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem;">${quiz.question}</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+          ${quiz.options.map((opt, idx) => {
+            let cls = 'quiz-option-btn';
+            if (isAnswered && idx === quiz.answer) cls += ' correct';
+            return `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuestion(${idx})">
+              <span style="font-weight: bold; color: var(--primary);">${String.fromCharCode(65 + idx)}.</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      `;
+      
+      if (isAnswered) {
+        const feedback = document.createElement('div');
+        feedback.style.cssText = `
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: 8px;
+        background: ${wasCorrect ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)'};
+        border: 1px solid ${wasCorrect ? 'var(--secondary)' : 'var(--danger)'};
+        color: ${wasCorrect ? 'var(--secondary)' : 'var(--danger)'};
+        `;
+        feedback.innerHTML = wasCorrect 
+          ? '✓ 回答正确！继续加油！'
+          : `✗ 回答错误。正确答案是: <strong>${String.fromCharCode(65 + quiz.answer)}. ${quiz.options[quiz.answer]}</strong>`;
+        quizQuestion.appendChild(feedback);
+      }
+      
+      renderQuizNav();
+      updateQuizStats();
+    }
+    
+    function answerQuestion(idx) {
+      const quiz = QUIZZES[currentQuizIndex];
+      const isCorrect = idx === quiz.answer;
+      
+      if (isCorrect) {
+        if (!userData.correctQuizzes.includes(quiz.id)) {
+          userData.correctQuizzes.push(quiz.id);
+        }
+      } else {
+        if (!userData.wrongQuizzes.includes(quiz.id)) {
+          userData.wrongQuizzes.push(quiz.id);
+        }
+      }
+      
+      saveUserData(userData);
+      checkAchievements();
+      renderCurrentQuizQuestion();
+    }
+    
+    // 初始化
+    renderCurrentQuizQuestion();
+    renderQuizNav();
+    updateQuizStats();
+  </script>
+  
+  <style>
+    .quiz-question-box {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    
+    .quiz-option-btn {
+      padding: 1rem 1.2rem;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      font-size: 1rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+    
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+    
+    .quiz-option-btn.selected {
+      border-color: var(--primary);
+    }
+    
+    .quiz-option-btn.correct {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--secondary);
+    }
+    
+    .quiz-option-btn.wrong {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+    }
+    
+    .quiz-option-btn:disabled {
+      cursor: not-allowed;
+    }
+    
+    .quiz-nav-btn {
+      padding: 0.4rem 0.6rem;
+      margin: 0.2rem;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      min-width: 40px;
+      transition: all 0.2s;
+    }
+    
+    .quiz-nav-btn:hover {
+      border-color: var(--primary);
+    }
+    
+    .quiz-nav-btn.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    
+    .quiz-nav-btn.correct {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: white;
+    }
+    
+    .quiz-nav-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: white;
+    }
+    
+    .achievement-toast {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: var(--bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.4);
+      transform: translateX(400px);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 1000;
+      max-width: 320px;
+    }
+    
+    .achievement-toast.show {
+      transform: translateX(0);
+    }
+    
+    .achievement-toast-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .achievement-toast-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .achievement-toast-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    
+    .achievement-toast-desc {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    
+    .card-tags {
+      margin-top: 0.5rem;
+    }
+  </style>
+</body>
+</html>

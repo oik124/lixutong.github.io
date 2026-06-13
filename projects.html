@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实战项目 - Python数据分析学习平台</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🐍</span>
+        Python数据分析
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="courses.html">精品课程</a>
+        <a href="projects.html">实战项目</a>
+        <a href="quiz.html">课后习题</a>
+        <a href="achievements.html">成就徽章</a>
+        <div class="user-time">
+          ⏰ <span class="nav-time">0 分钟</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding: 3rem 2rem;">
+    <div class="hero-content">
+      <h1 style="font-size: 2.5rem;">实战项目</h1>
+      <p>通过 10 个真实场景项目，将理论知识转化为实战能力</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cards-grid" id="projects-grid">
+        <!-- 项目卡片由 JavaScript 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>🐍 Python数据分析学习平台 · 用代码开启数据科学之旅</p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // 渲染项目列表
+    const projectsGrid = document.getElementById('projects-grid');
+    projectsGrid.innerHTML = PROJECTS.map(project => {
+      const isCompleted = userData.completedProjects.includes(project.id);
+      return `
+        <a href="project.html?id=${project.id}" class="card">
+          <div class="card-icon">${project.icon}</div>
+          <h3>${project.title}</h3>
+          <p>${project.description}</p>
+          <div class="card-tags">
+            ${project.tags.map(tag => `<span class="card-tag">${tag}</span>`).join('')}
+          </div>
+          <div class="card-meta">
+            <span class="difficulty-${project.difficulty}">难度: ${project.difficulty}</span>
+            <span>${project.duration}</span>
+          </div>
+          ${isCompleted ? '<div style="margin-top:10px; color: var(--success);">✓ 已完成</div>' : ''}
+        </a>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
